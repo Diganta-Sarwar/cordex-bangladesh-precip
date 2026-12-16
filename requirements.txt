@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib>=3.9,<3.11
+scipy
+geopandas>=1
+shapely>=2
+cartopy>=0.23
+pymannkendall
+xarray
+netCDF4
