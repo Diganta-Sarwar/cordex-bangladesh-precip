@@ -16,7 +16,7 @@ from shared.geography import boundaries as load_borders
 os.makedirs("figures", exist_ok=True)
 
 
-SRC = "data/seasonal_mean_pr_mmday.npz"  # saved earlier by the land-only bias-map cell
+SRC = "data/seasonal_mean_pr_mmday.npz"
 lat_box = (20.02, 26.98)
 lon_box = (87.02, 93.98)
 names = ["CHIRPS", "APHRODITE", "RegCM4.7", "COSMO-crCLIM", "REMO2015"]
@@ -81,6 +81,7 @@ def fill_nearest(a):
 
 
 def land_mean(e, field):
+    """Weight finite land cells inside the study area by the cosine of latitude."""
     LAT, LON = e["lat"], e["lon"]
     if LAT.ndim == 1:
         LON, LAT = np.meshgrid(LON, LAT)
@@ -91,17 +92,15 @@ def land_mean(e, field):
 
 
 table = pd.DataFrame({lab: {labels[n]: land_mean(sm[n], sm[n][s]) for n in names} for s, lab in seasons})
-print("Land-mean seasonal precipitation 1981-2015 (mm/day, area-weighted, land cells inside the box):")
-print(table.round(2).to_string())
 
 norm = mcolors.BoundaryNorm(levels, plt.get_cmap(CMAP).N, extend="max")
 fig, axes = plt.subplots(len(seasons), len(names), figsize=(4.0 * len(names), 4.3 * len(seasons) + 1))
-for c, n in enumerate(names):  # columns: datasets
+for c, n in enumerate(names):
     e = sm[n]
     LAT, LON = e["lat"], e["lon"]
     if LAT.ndim == 1:
         LON, LAT = np.meshgrid(LON, LAT)
-    for r, (s, title) in enumerate(seasons):  # rows: seasons
+    for r, (s, title) in enumerate(seasons):
         ax = axes[r, c]
         cs = ax.contourf(LON, LAT, fill_nearest(e[s]), levels=levels, cmap=CMAP, norm=norm, extend="max")
         clip_to_land(cs, ax)
@@ -116,9 +115,9 @@ for c, n in enumerate(names):  # columns: datasets
         ax.set_xlabel("")
         ax.set_ylabel("")
         if c > 0:
-            ax.set_yticklabels([])  # latitude labels only on the left column
+            ax.set_yticklabels([])
         if r < len(seasons) - 1:
-            ax.set_xticklabels([])  # longitude labels only on the bottom row
+            ax.set_xticklabels([])
         ax.text(
             0.98,
             0.03,

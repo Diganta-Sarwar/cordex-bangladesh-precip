@@ -10,7 +10,7 @@ from shared.geography import boundaries as load_borders
 lat_box = (20.02, 26.98)
 lon_box = (87.02, 93.98)
 world = load_borders()
-boundaries = world[world["ADMIN"].isin(["Bangladesh", "India", "Myanmar"])]  # outlines only
+boundaries = world[world["ADMIN"].isin(["Bangladesh", "India", "Myanmar"])]
 land_all = unary_union(
     list(world[world["ADMIN"].isin(["Bangladesh", "India", "Myanmar", "Bhutan", "Nepal"])].geometry)
 )
@@ -31,7 +31,6 @@ def polys_to_path(polys):
 
 
 land_path = polys_to_path(polys)
-print(f"Land polygons used for clipping: {len(polys)}")
 
 
 def clip_to_land(cs, ax):

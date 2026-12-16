@@ -20,11 +20,11 @@ col = {
     "REMO": "#2ca02c",
 }
 
-# ---------- 1. read daily rainfall, land cells of Bangladesh with data in all five datasets
 D = pd.read_csv("data/onset_dates_Bangladesh_REL.csv", index_col="year")
 
 
 def to_date(x):
+    """Convert the onset offset from 15 May to a day and month."""
     return (pd.Timestamp(2001, 5, 15) + pd.Timedelta(days=int(round(x)))).strftime("%d %b")
 
 

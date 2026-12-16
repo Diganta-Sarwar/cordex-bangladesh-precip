@@ -4,6 +4,6 @@
 
 Run `python -m seasonal_precipitation_bias.bias` from the repository root.
 
-Inputs — seasonal_mean_pr_mmday.npz
+Input file — `seasonal_mean_pr_mmday.npz`
 
 See the [setup guide](../README.md) for filenames and data placement.

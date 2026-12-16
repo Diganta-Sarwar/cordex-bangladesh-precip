@@ -7,7 +7,6 @@ import shapely
 from shared.geography import boundaries as load_borders
 
 os.makedirs("figures", exist_ok=True)
-# ===== 10 m wind on active and break days of the monsoon (JJAS): RegCM4.7 and COSMO-crCLIM =====
 
 
 OUT = "figures"
@@ -16,7 +15,6 @@ Z = np.load("data/wind_active_break_composites.npz")
 LAT0, LAT1, LON0, LON1 = 20.02, 26.98, 87.02, 93.98
 adm0 = load_borders()
 box_gdf = adm0[adm0.intersects(shapely.box(LON0 - 1, LAT0 - 1, LON1 + 1, LAT1 + 1))]
-# ---------- 4. figure: rows = active, break, active minus break; columns = models
 BOX = shapely.box(LON0, LAT0, LON1, LAT1)
 borders = box_gdf.boundary.clip(BOX)
 spd = lambda m, kk: np.hypot(Z[f"{m}__u_{kk}"], Z[f"{m}__v_{kk}"])
@@ -36,7 +34,7 @@ vmax = np.ceil(
 )
 dmax = max(np.nanpercentile(np.abs(spd(m, "active") - spd(m, "brk")), 99) for m in MODELS)
 dmax = np.ceil(dmax * 2) / 2
-ST = 2  # draw every 2nd arrow
+ST = 2
 fig, axes = plt.subplots(3, len(MODELS), figsize=(5.4 * len(MODELS), 15.5))
 for j, m in enumerate(MODELS):
     la, lo = Z[f"{m}__lat"], Z[f"{m}__lon"]

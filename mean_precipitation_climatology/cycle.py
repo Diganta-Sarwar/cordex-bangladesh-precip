@@ -19,7 +19,6 @@ style = {
 }
 scope = "land cells only" if MASK == "land" else "all cells in the box"
 
-# ---- Figure 1: mean annual cycle
 fig, ax = plt.subplots(figsize=(11, 6))
 for n in names:
     st = style[n]

@@ -22,6 +22,7 @@ STYLE = {
 
 
 def yearly_mean(df, months):
+    """Average selected months within each calendar year for the six historical divisions."""
     return df[df["month"].isin(months)].groupby("year")[DIVS].mean().loc[1981:2015]
 
 

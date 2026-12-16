@@ -7,7 +7,6 @@ import numpy as np
 from cartopy.mpl.ticker import LatitudeFormatter, LongitudeFormatter
 
 os.makedirs("figures", exist_ok=True)
-# ===== Humidity map in viridis, high-resolution borders (restart-safe: run on its own) =====
 
 
 BASE = "data/"
@@ -39,7 +38,6 @@ levels = np.arange(8, 23.01, 0.5)
 CMAP = "viridis"
 proj = ccrs.PlateCarree()
 
-# high-resolution (1:10m) Natural Earth outlines
 coast = cfeature.NaturalEarthFeature("physical", "coastline", "10m", edgecolor="black", facecolor="none")
 borders = cfeature.NaturalEarthFeature(
     "cultural", "admin_0_boundary_lines_land", "10m", edgecolor="black", facecolor="none"

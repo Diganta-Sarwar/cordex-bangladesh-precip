@@ -27,7 +27,7 @@ LAT0, LAT1, LON0, LON1 = 20.02, 26.98, 87.02, 93.98
 Y0, Y1 = 1981, 2015
 REGION = "Bangladesh"
 REL_FRAC = 0.9  # onset when rain reaches this fraction of the dataset's own JJAS mean
-SEARCH = ("05-01", "07-31")  # onset is searched for between these dates
+SEARCH = ("05-01", "07-31")
 col = {
     "CHIRPS": "black",
     "APHRODITE": "dimgray",
@@ -37,7 +37,6 @@ col = {
 }
 
 
-# ---------- 1. read daily rainfall, land cells of Bangladesh with data in all five datasets
 def pick(ns, cands):
     low = {n.lower(): n for n in ns}
     return next((low[c] for c in cands if c in low), None)
@@ -69,7 +68,6 @@ def load(path):
     return pd.DatetimeIndex(da[tn].values).normalize(), da[latn].values, da[lonn].values, vals
 
 
-print("Reading the daily files ...")
 raw = {n: load(os.path.join(DIR, f)) for n, f in FILES.items()}
 t, lat, lon, _ = raw["CHIRPS"]
 for n in names:
@@ -85,14 +83,12 @@ for n in names:
 bgd = adm0[adm0["ADM0_A3"] == "BGD"].geometry.iloc[0].buffer(0.05)
 reg = land & shapely.contains_xy(bgd, LON, LAT)
 w = np.cos(np.deg2rad(LAT)) * reg
-print(f"Cells in the region ({REGION}): {int(reg.sum())}")
 
 S = {
     n: np.nansum(np.where(np.isfinite(raw[n][3]), raw[n][3], 0) * w, axis=(1, 2)) / w.sum()
     for n in names
 }  # region-mean daily rain
 
-# ---------- 2. onset date of each year
 JJAS_CLIM = {n: S[n][np.isin(t.month, [6, 7, 8, 9])].mean() for n in names}
 
 
@@ -111,6 +107,7 @@ def onset_rel(s, y, thr):
 
 
 def day_since_15may(d):
+    """Express onset as a signed day offset from 15 May of the same year."""
     return np.nan if pd.isna(d) else (d - pd.Timestamp(d.year, 5, 15)).days
 
 

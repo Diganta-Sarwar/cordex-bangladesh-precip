@@ -41,7 +41,7 @@ def percentile_bias_figure(
             ax.set_ylabel("Latitude" if c == 0 else "")
             ax.set_title(f"{model_name} - {ref_name}\n{label} percentile bias")
         cb = fig.colorbar(cs, ax=axes[r, :], shrink=0.9, pad=0.03)
-        cb.set_ticks(levels[::4])  # round-number ticks: every 20 (p95) and every 40 (p99)
+        cb.set_ticks(levels[::4])
         cb.set_label("Bias (mm/day)")
     fig.suptitle(
         f"{model_name} Precipitation Percentile Bias vs Observations (land), 1981-2015\nPercentiles over {DEFN}; CHIRPS block-averaged to 0.25 deg",

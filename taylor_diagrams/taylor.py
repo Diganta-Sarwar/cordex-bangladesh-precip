@@ -27,7 +27,7 @@ for REF in ["CHIRPS", "APHRODITE"]:
     pts = T[(T.reference == REF) & (T.dataset.isin(models))]
     if (pts.r < 0).any():
         raise ValueError(
-            "A negative correlation was found - a quarter-circle diagram cannot show it. Send me the printed table."
+            "Negative correlations require a Taylor diagram extending beyond 90 degrees."
         )
     max_std = max(2.0, np.ceil(pts.std_ratio.max() * 1.08 * 10) / 10)
 

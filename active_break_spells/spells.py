@@ -4,15 +4,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 os.makedirs("figures", exist_ok=True)
-# ===== Longest active and break spell of each JJAS season (after Shahi 2024, Fig. 11) =====
-# needs active_break_spells_by_year_land.csv, written by the active/break composite cell
 
 
 OUT = "figures"
 INDEX_REGION = "land"
 f = os.path.join("data", f"active_break_spells_by_year_{INDEX_REGION}.csv")
 if not os.path.exists(f):
-    raise FileNotFoundError(f"{f} not found: run the active/break composite cell first")
+    raise FileNotFoundError(f"{f} not found: supply the annual spell table described in the README")
 ST = pd.read_csv(f)
 names = ["CHIRPS", "APHRODITE", "RegCM4.7", "COSMO", "REMO"]
 col = {

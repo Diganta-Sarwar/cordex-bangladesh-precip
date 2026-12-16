@@ -12,7 +12,6 @@ from shapely.ops import unary_union
 from shared.geography import boundaries as load_borders
 
 os.makedirs("figures", exist_ok=True)
-# ===== Study-area map: 6 old divisions of Bangladesh + Northeast India (one colour), same box as the topography figure =====
 
 
 OUT_DIR = "figures"
@@ -132,4 +131,3 @@ for ext in ("png", "pdf"):
         facecolor="white",
     )
 plt.show()
-print("Saved to", OUT_DIR)

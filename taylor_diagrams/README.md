@@ -4,6 +4,6 @@
 
 Run `python -m taylor_diagrams.taylor` from the repository root.
 
-Inputs — taylor_stats_land.csv
+Input file — `taylor_stats_land.csv`
 
 See the [setup guide](../README.md) for filenames and data placement.

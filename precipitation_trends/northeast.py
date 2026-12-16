@@ -6,7 +6,6 @@ import pandas as pd
 from scipy import stats
 
 os.makedirs("figures", exist_ok=True)
-# ===== Trend analysis for Northeast India (parts of the seven sister states inside the study area) =====
 
 
 OUT = "figures"
@@ -23,6 +22,7 @@ style = {
 
 
 def mk_p(x):
+    """Return the two-sided Mann–Kendall p-value with tie and continuity corrections."""
     x = np.asarray(x, float)
     x = x[np.isfinite(x)]
     n = len(x)

@@ -4,7 +4,7 @@
 
 Run `python -m study_area.terrain` from the repository root.
 
-Inputs — topography_box.npz
+Input file — `topography_box.npz`
 
 ## 2 · Study area
 

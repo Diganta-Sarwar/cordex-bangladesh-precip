@@ -10,7 +10,7 @@ os.makedirs("figures", exist_ok=True)
 
 CMAP = "Oranges"
 KEY_MS = 10  # the reference arrow below the maps represents this wind speed (m/s)
-ARROW_STEP = 3  # draw an arrow at every 3rd model cell
+ARROW_STEP = 3
 
 lat_box = (20.02, 26.98)
 lon_box = (87.02, 93.98)
@@ -23,9 +23,7 @@ for key in z.files:
     name, field = key.split("__")
     wsm.setdefault(name, {})[field] = z[key]
 models = [m for m in ["RegCM4.7", "COSMO-crCLIM", "REMO2015"] if m in wsm]
-print("Models plotted:", models)
 
-# one colour scale for all panels, so the models and seasons are directly comparable
 vals = np.concatenate(
     [
         wsm[m][f"{s}_speed"][
@@ -40,7 +38,6 @@ vals = np.concatenate(
 )
 vmax = np.ceil(np.nanmax(vals))
 levels = np.arange(0, vmax + 0.25, 0.25 if vmax <= 6 else 0.5)
-print(f"Wind speed colour scale: 0 to {vmax:g} m/s")
 
 world = load_borders()
 borders = world[world["ADMIN"].isin(["Bangladesh", "India", "Myanmar", "Bhutan", "Nepal"])]
@@ -77,7 +74,7 @@ for r, m in enumerate(models):
         ax.set_xticklabels(["88°E", "90°E", "92°E"])
         ax.set_yticklabels(["22°N", "24°N", "26°N"])
         ax.set_xlabel("")
-        ax.set_ylabel("")  # geopandas adds 'Geodetic ... [degree]' labels from the CRS
+        ax.set_ylabel("")
         if r == 0:
             ax.set_title(titles[s], fontsize=12)
         if c == 0:

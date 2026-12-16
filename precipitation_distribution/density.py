@@ -9,9 +9,7 @@ os.makedirs("figures", exist_ok=True)
 
 MASK = "standard"
 XMAX = 1000  # mm/day, right end of the x axis
-MIN_COUNT = (
-    1  # draw a bin only if at least this many cell-days fall in it (5-10 hides single-event dots)
-)
+MIN_COUNT = 1  # Minimum number of cell-days per displayed bin
 
 z = np.load("data/intensity_pdf_hist.npz")
 BIN = float(z["BIN"])

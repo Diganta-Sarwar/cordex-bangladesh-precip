@@ -52,7 +52,7 @@ borders.boundary.plot(ax=ax, color="black", linewidth=0.8)
 ax.set_xlim(lon_box)
 ax.set_ylim(lat_box)
 ax.set_xlabel("")
-ax.set_ylabel("")  # geopandas adds 'Geodetic ... [degree]' labels from the CRS
+ax.set_ylabel("")
 ax.set_aspect(1 / np.cos(np.deg2rad(np.mean(lat_box))))  # true shape at this latitude
 
 ax.set_xticks(np.arange(np.ceil(lon_box[0]), lon_box[1] + 0.01, TICK))
