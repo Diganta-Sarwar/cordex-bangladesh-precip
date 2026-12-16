@@ -15,9 +15,23 @@ python -m study_area.regions
 
 Look for `figures/study_area_divisions_NEIndia.png` and its PDF counterpart. Run each analysis as a module from the repository root so that Python can import the [shared map helpers](shared/). Rerunning a script replaces its previous outputs.
 
-## Data availability
+## Data sources and availability
 
-The other 25 figures require local inputs. Most use processed tables or arrays from the thesis analysis. The repository excludes climate files, generated plots and the full preprocessing workflow. See the [input file reference](INPUTS.md) for column names and array keys. File names and capitalization matter.
+The study uses daily CORDEX-CORE evaluation simulations from the Earth System Grid Federation (ESGF) archive, accessed through the [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels). The three runs use ERA-Interim forcing, ensemble member `r1i1p1` and the South Asia domain `WAS-22` at approximately 0.22°.
+
+| Dataset | Product used | Access |
+|---|---|---|
+| RegCM4.7 | ICTP-RegCM4-7 v0 | Copernicus CDS |
+| COSMO-crCLIM | CLMcom-ETH-COSMO-crCLIM-v1-1 v1 | Copernicus CDS |
+| REMO2015 | GERICS-REMO2015 v1 | Copernicus CDS |
+| CHIRPS | Daily precipitation, 0.05° | [UC Santa Barbara Climate Hazards Center](https://www.chc.ucsb.edu/data/chirps) |
+| APHRODITE | Monsoon Asia, 0.25°, V1101 for 1981–2006 and V1101_EXR1 for 2007–2015 | Request access from the APHRODITE team · [Dataset paper](https://doi.org/10.1175/BAMS-D-11-00122.1) |
+
+The CHIRPS link identifies the provider. The saved regional file did not establish the exact release or download portal. The APHRODITE team granted access directly for this study. Researchers should request their own access from the project and follow the applicable terms.
+
+The elevation map uses [NOAA ETOPO1](https://www.ncei.noaa.gov/products/etopo-global-relief-model/etopo1). Maps use Natural Earth boundaries. Division rainfall calculations use [geoBoundaries](https://www.geoboundaries.org/) gbOpen administrative boundaries.
+
+The CSV and NPZ files contain derived statistics or regional arrays. The daily NetCDF inputs for common-grid analyses were also prepared from the source datasets. The repository distributes code only. See the [preprocessing guide](preprocessing/) for the processing order and limitations, and the [input reference](INPUTS.md) for file layouts. Reproducing the climate figures requires separately obtained data.
 
 For example, place `taylor_stats_land.csv` in `data/` and run `python -m taylor_diagrams.taylor`. Each analysis folder lists its own commands. The figure numbers below follow the order of this code collection.
 
